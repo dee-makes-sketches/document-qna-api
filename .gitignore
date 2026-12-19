@@ -4,6 +4,10 @@
 
 .env
 
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
 
 /what i learned/
 /what i learned
