@@ -7,6 +7,8 @@ from alembic import context
 
 from app.models.base import Base
 from app.models import user
+from app.models.document import Document
+from app.models.document_page import DocumentPage
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

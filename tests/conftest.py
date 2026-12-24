@@ -1,5 +1,7 @@
 from app.models.base import Base
 from app.models.user import User
+from app.models.document import Document
+from app.models.document_page import DocumentPage
 
 from app.main import app
 
@@ -24,16 +26,20 @@ async def test_db(test_engine):
     async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all) #creates the table to work with in db. 
 
-    '''TestSessionLocal = async_sessionmaker(test_engine, class_=AsyncSession, expire_on_commit=False)
+    TestSessionLocal = async_sessionmaker(
+        test_engine,
+        class_=AsyncSession,
+        expire_on_commit=False
+    )
 
     async with TestSessionLocal() as session:
-        yield session'''
+        yield session
 
     async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
 
 @pytest_asyncio.fixture
-async def override_get_db(test_engine):
+async def override_get_db(test_engine, test_db):
     TestSessionLocal = async_sessionmaker(
         test_engine,
         class_=AsyncSession,
@@ -52,8 +58,5 @@ async def override_get_db(test_engine):
 
 @pytest_asyncio.fixture
 async def client(override_get_db):
-    async with AsyncClient(
-        transport=ASGITransport(app=app),
-        base_url="http://test"
-    ) as client:
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         yield client
